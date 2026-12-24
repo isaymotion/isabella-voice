@@ -20,11 +20,11 @@ Kaplan has its own text tool and its own audio repo: `python tools/extract_kapla
 
 Model files: the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Voice `bf_isabella`, pace 0.86. Unchanged sections are skipped. After a pronunciation fix, delete the affected clip and run it again. Add `--phonemes` to check pronunciations without recording.
 
-DSM-5-TR uses its own extractor and its own audio repo (`isabella-voice-dsm`):
+DSM-5-TR uses its own extractor, a fixed copy of the recording tools (`tools/dsm`, so other apps' word lists cannot change it) and its own audio repo (`isabella-voice-dsm`):
 
 ```
 python tools/extract_dsm.py ../DSMVapp ch08.json ch08
-python tools/make_audio.py dsm ch08.json kokoro-v1.0.onnx voices-v1.0.bin --out=../isabella-voice-dsm
+python tools/dsm/make_audio.py dsm ch08.json kokoro-v1.0.onnx voices-v1.0.bin --out=../isabella-voice-dsm
 ```
 
 ## Add an app
