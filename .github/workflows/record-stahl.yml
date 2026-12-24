@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ch: [ch11, ch12, ch13]
+        ch: [ch13]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
