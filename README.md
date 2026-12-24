@@ -20,6 +20,8 @@ Kaplan: its tools are in `tools/kaplan/` (own word list). Clips are in `isabella
 
 Model files: the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Voice `bf_isabella`, pace 0.86. Unchanged sections are skipped. After a pronunciation fix, delete the affected clip and run it again. Add `--phonemes` to check pronunciations without recording.
 
+Shea: its tools are in `tools/shea/` (own word list; `SENSE` in `pronounce.py` handles words with two pronunciations). Clips are in `isabella-voice-shea`, which has the same Record clips job. After a recording, run `python tools/shea/publish.py ../sheatrainer ../isabella-voice-shea`.
+
 DSM-5-TR uses its own extractor, a fixed copy of the recording tools (`tools/dsm`, so other apps' word lists cannot change it) and its own audio repo (`isabella-voice-dsm`):
 
 ```
