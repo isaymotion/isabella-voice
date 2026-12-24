@@ -36,3 +36,5 @@ python tools/dsm/make_audio.py dsm ch08.json kokoro-v1.0.onnx voices-v1.0.bin --
 3. Keep this site under 1 GB (the GitHub Pages limit). Stahl alone is about 150 MB; use a second audio repo when needed.
 
 Voice: Kokoro-82M (Apache 2.0). App created by Isabella Navarro, MD. isaymotion@gmail.com
+
+Stahl: all 13 chapters are recorded (`audio/stahl/`). Re-record with the fixed copy in `tools/stahl/` so word lists made for other apps cannot change how Stahl sounds: `python tools/extract.py ../Stahl ch05.json ch05`, then `python tools/stahl/make_audio.py stahl ch05.json kokoro-v1.0.onnx voices-v1.0.bin`.
