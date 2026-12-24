@@ -1,0 +1,27 @@
+# Isabella voice
+
+The shared read-aloud player for Dr. Navarro's study apps, plus the recorded Isabella clips.
+
+- `voice.js`: the player. Every app loads this one file from `https://isaymotion.github.io/isabella-voice/voice.js`. Fix it here and all apps get the fix.
+- `audio/<app>/<chapter>/<page>/<section>-<hash>.mp3`: one clip per section (32 kbps mono, about 0.24 MB a minute). `manifest.json` lists them.
+- `tools/`: `extract.py` gets the exact text from an app, `make_audio.py` records it, `pronounce.py` holds pronunciation fixes.
+
+The device's own voice is the default. Isabella is opt-in and needs internet. The hash in each file name comes from the section's wording: if an app's text changes, that section falls back to the device voice until it is recorded again, so nobody hears outdated content.
+
+## Record or update a chapter
+
+```
+pip install kokoro-onnx soundfile playwright     # and ffmpeg
+python tools/extract.py ../stahl ch09.json ch09
+python tools/make_audio.py stahl ch09.json kokoro-v1.0.onnx voices-v1.0.bin
+```
+
+Model files: the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Voice `bf_isabella`, pace 0.86. Unchanged sections are skipped. After a pronunciation fix, delete the affected clip and run it again. Add `--phonemes` to check pronunciations without recording.
+
+## Add an app
+
+1. In the app: load `voice.js`, then a small `js/listen.js` that turns the app's content into `{key, title, sections:[{id, title, items}]}` (copy Stahl's as the pattern).
+2. In the app's `sw.js`, skip requests for `/isabella-voice/audio/`.
+3. Keep this site under 1 GB (the GitHub Pages limit). Stahl alone is about 150 MB; use a second audio repo when needed.
+
+Voice: Kokoro-82M (Apache 2.0). App created by Isabella Navarro, MD. isaymotion@gmail.com
