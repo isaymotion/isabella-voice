@@ -7,7 +7,7 @@ Needs: pip install kokoro-onnx soundfile, and ffmpeg. Unchanged sections are ski
 import sys, re, json, subprocess, pathlib, time
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-from pronounce import WORDS, LETTERS, SAY_AS_WORD, PART
+from pronounce import WORDS, LETTERS, SAY_AS_WORD, PART, SENSE
 VOICE, PACE, LANG = 'bf_isabella', 0.86, 'en-gb'
 OUT = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--out=')), None)   # another repo's folder, when an app's clips live there
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -29,7 +29,7 @@ def plural(ip): return 'ɪz' if ip[-1] in 'sʃzʒ' else 's' if ip[-1] in 'ptkfθ
 SYMBOLS = [(r'\b([Bb]ipolar|Schedule|[Tt]ype) I\b', r'\1 1'), (r'\bIII(,| and) IV\b', r'III\1 4'), (r'(?<=[A-Za-z])-(?=\d)', ' '), (r'\s\+\s?', ' plus '), (r'(\d)\+', r'\1 plus'), (r'<\s*', 'less than '), (r'>\s*', 'more than '), (r'\s*≈\s*', ' is about '), (r'~\s*', 'about '),
            (r'\s*×\s*', ' times '), ('σ', 'sigma '), ('ρ', 'rho '), ('π', 'pi '), ('θ', 'theta '), ('ε', 'epsilon '), (r'[µμ]g\b', 'micrograms'), (r'\s*/\s*', ', '), ('…', ', ')]
 def phonemes(s):
-    for a, b in SYMBOLS: s = re.sub(a, b, s)
+    for a, b in SENSE + SYMBOLS: s = re.sub(a, b, s)
     out, plainbuf, pos = [], '', 0
     def flush():
         nonlocal plainbuf
