@@ -6,6 +6,7 @@
    App side:
      IsabellaVoice.init({ app:'stahl', get:function(key, dflt){}, set:function(key, value){}, tabbar:'.tabbar' })
        optional audioBase:'https://isaymotion.github.io/<audio repo>/' when an app's clips live in another repo (default: this one)
+       a manifest may also hold bases:{ 'ch28/guide':'https://isaymotion.github.io/<second audio repo>/' } for tracks kept in a second repo
      IsabellaVoice.play({ key:'ch09/guide', title:'Chapter 9 study guide', sections:[{ id, title, href, items:['text', ...] }] }, startIndex)
      IsabellaVoice.toggle(track)   play, or pause/resume when that track is already open
      IsabellaVoice.settings()      the voice and speed sheet */
@@ -67,7 +68,7 @@
   }
   function clip(track, sec) {
     var t = manifest && manifest.tracks[track.key], c = t && t[sec.id], h = c && hash(sec.items);
-    return c && c[0] === h ? (cfg.audioBase || BASE) + 'audio/' + cfg.app + '/' + track.key + '/' + sec.id + '-' + h + '.mp3' : null;
+    return c && c[0] === h ? ((manifest.bases && manifest.bases[track.key]) || cfg.audioBase || BASE) + 'audio/' + cfg.app + '/' + track.key + '/' + sec.id + '-' + h + '.mp3' : null;
   }
   function recorded(track) { return !!track && track.sections.some(function (s) { return clip(track, s); }); }
 
