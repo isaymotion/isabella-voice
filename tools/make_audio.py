@@ -22,7 +22,7 @@ def initials(tok):
     out = ''.join(stress(p, 'ˈ' if i == last else 'ˌ') if t[i].isalpha() else ' ' + p for i, p in enumerate(parts)).strip()
     if plural: out += 'ɪz' if out[-1] in 'sʃ' else 'z'
     return out
-TOK = re.compile(r"NaV1\.8|\bA (?=beta|delta)|\b(?=[A-Z0-9]*[A-Z])[A-Z0-9]{2,}s?\b|\b[A-Z]\b(?!')|[A-Za-z]+")
+TOK = re.compile(r"NaV1\.8|\bA (?=beta|delta)|\b(?=[A-Z0-9]*[A-Z])[A-Z0-9]{2,}s?\b|\b[A-Z]\b(?!')|[A-Za-zÀ-ž]+")   # À-ž: names such as Köhler stay whole
 def plural(ip): return 'ɪz' if ip[-1] in 'sʃzʒ' else 's' if ip[-1] in 'ptkfθ' else 'z'
 SYMBOLS = [(r'\b([Bb]ipolar|Schedule|[Tt]ype) I\b', r'\1 1'), (r'\bIII(,| and) IV\b', r'III\1 4'), (r'(?<=[A-Za-z])-(?=\d)', ' '), (r'\s\+\s?', ' plus '), (r'(\d)\+', r'\1 plus'), (r'<\s*', 'less than '), (r'>\s*', 'more than '), (r'\s*≈\s*', ' is about '), (r'~\s*', 'about '),
            (r'\s*×\s*', ' times '), ('σ', 'sigma '), ('ρ', 'rho '), ('π', 'pi '), ('θ', 'theta '), ('ε', 'epsilon '), (r'[µμ]g\b', 'micrograms'), (r'\s*/\s*', ', '), ('…', ', ')]
@@ -39,6 +39,7 @@ def phonemes(s):
         elif plainbuf: out.append(' ')
         plainbuf = ''
     for m in TOK.finditer(s):
+        if m.start() < pos: continue   # the s of a possessive ("DSM’s") was already said
         w = m.group(); plainbuf += s[pos:m.start()]; pos = m.end(); ip = None
         if w in PART: ip = PART[w]
         elif w == 'A ' : ip = 'ˌeɪ '
@@ -85,6 +86,6 @@ for t in data:
     for gone in [i for i in tr if i not in keep]:
         for old in d.glob(gone + '-*.mp3'): old.unlink()
         del tr[gone]
-chs = sorted({int(re.search(r'\d+', key).group()) for key in man['tracks'] if re.match(r'ch\d+', key)})
-if chs: man['available'] = 'Ready for Chapter' + ('s ' if len(chs) > 1 else ' ') + ', '.join(map(str, chs)) + '; other chapters use the device voice.'
+chs = sorted({tuple(map(int, re.findall(r'\d+', key.split('/')[0]))) for key in man['tracks'] if re.match(r'ch\d+', key)})   # ch21-3 is Chapter 21.3
+if chs: man['available'] = 'Ready for Chapter' + ('s ' if len(chs) > 1 else ' ') + ', '.join('.'.join(map(str, c)) for c in chs) + '; other chapters use the device voice.'
 mf.write_text(json.dumps(man, ensure_ascii=False, separators=(',', ':')))
