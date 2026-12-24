@@ -566,3 +566,16 @@ PART.update({
  'CYP2C9':'sˈɪp tˈuː sˈiː nˈaɪn', 'CYP2B6':'sˈɪp tˈuː bˈiː sˈɪks', 'CYP1A1':'sˈɪp wˈɒn ˈeɪ wˈɒn', 'DO':'dˌiːˈəʊ', 'IDEA':'aɪdˈɪə', 'F40':'ˈɛf fˈɔːti', 'F48':'ˈɛf fˈɔːti ˈeɪt',
  '2C19':'tˈuː sˈiː nˌaɪntˈiːn', '16PF':'sˌɪkstˈiːn pˌiːˈɛf',
 })
+
+# "Affect" (added Dec 25, 2026). The noun (mood and affect) is AF-ekt, the verb (drugs that affect sleep) is uh-FEKT, which the voice already says.
+# "affect" is read as the noun unless a rule marks it as the verb (~); "affects" stays the verb unless a rule makes it the noun.
+# After the app's text changes, list the new uses and check them against these rules.
+WORDS.update({'affekt':'ˈafɛkt', 'affektz':'ˈafɛkts', 'mizz':'mˈɪz'})
+SENSE = [
+ (r'\b(that|which|[Tt]hey|can|could|[Mm]ay|might|will|would|does|not|to|all|also|probably|strongly|directly|adversely|significantly|generally|often|none|education|HIV|culture'
+  r'|dementias|TIAs|emotions|disorders|illnesses|diseases|symptoms|SGAs|phenothiazines|factors|impulses|reinforcers|cytokines|hormones|QTLs|rhythms|[Dd]rugs|variants|targets|purging|defects|sources|others|in turn|vascular\)|vitamins\)) affect (?=[a-z\d]|BP\b|TRPV)', r'\1 ~affect '),
+ (r'\b(and|or|go,) affect (?=(?:benzodiazepines|endocannabinoid|sexual|how|diagnosis|treatment|one or)\b)', r'\1 ~affect '), (r'\bmay affect\.', 'may ~affect.'),
+ (r'(?<!~)\b[Aa]ffect\b', 'affekt'), (r'~affect\b', 'affect'),
+ (r'\b(of|name|intense|negative|upsetting|suppressed|distressing|pleasurable|[Hh]andling|about|the|their) affects\b', r'\1 affektz'), (r'\band affects(?=[;,.])', 'and affektz'), (r'\bAffects (?=in dreams|may be)', 'affektz '),
+ (r'\b(Mr|Mrs|Dr)\. (?=[A-Z])', r'\1 '), (r'\bMs\. (?=[A-Z])', 'mizz '), (r'\bSt\. (?=[A-Z])', 'Saint '),   # no pause after the title
+]

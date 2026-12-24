@@ -591,7 +591,7 @@ WORDS.update({
  'yeah':'jˈɛː', 'yeahs':'jˈɛːz', 'youtube':'jˈuːtjuːb', 'zhou':'dʒˈəʊ', 'zur':'zˈʊə', 'tears':'tˈɪəz', 'tear':'tˈɪə', 'biswas':'bˈɪswɑːs', 'copolov':'kˈɒpəlɒv', 'baudelaire':'bˈəʊdəlɛː', 'eco':'ˈɛkəʊ', 'swedenborg':'swˈiːdənbɔːɡ',
  # helper spellings, swapped in by SENSE below
  'wownd':'wˈaʊnd', 'mynewt':'maɪnjˈuːt', 'objekt':'əbdʒˈɛkt', 'prezent':'pɹɪzˈɛnt', 'lyve':'lˈaɪv', 'redd':'ɹˈɛd', 'contennt':'kəntˈɛnt', 'ay':'ˈeɪ', 'kontent':'kˈɒntɛnt', 'suspekt':'səspˈɛkt', 'kontrasts':'kəntɹˈɑːsts', 'progres':'pɹəɡɹˈɛs', 'rekord':'ɹɪkˈɔːd', 'estimayt':'ˈɛstɪmˌeɪt', 'permits':'pəmˈɪts',
- 'affect':'ˈafɛkt', 'affekt':'əfˈɛkt', 'mizz':'mˈɪz', 'yooz':'jˈuːz', 'cloze':'klˈəʊz', 'separayt':'sˈɛpəɹˌeɪt', 'kondukt':'kəndˈʌkt', 'projekt':'pɹədʒˈɛkt', 'attribbute':'ətɹˈɪbjuːt', 'attributes':'ˈatɹɪbjˌuːts',
+ 'affect':'ˈafɛkt', 'affekt':'əfˈɛkt', 'affects':'əfˈɛkts', 'affektz':'ˈafɛkts', 'mizz':'mˈɪz', 'yooz':'jˈuːz', 'cloze':'klˈəʊz', 'separayt':'sˈɛpəɹˌeɪt', 'kondukt':'kəndˈʌkt', 'projekt':'pɹədʒˈɛkt', 'attribbute':'ətɹˈɪbjuːt', 'attributes':'ˈatɹɪbjˌuːts',
 })
 PART.update({
  'HOPE':'hˈəʊp', 'IS':'ˈɪz', 'PATH':'pˈɑːθ', 'WARM':'wˈɔːm', 'SAD':'sˈad', 'PERSONS':'pˈɜːsənz', 'NO':'nˈəʊ', 'CASE':'kˈeɪs', 'CADE':'kˈeɪd', 'PACE':'pˈeɪs', 'CAM':'kˈam', 'SIG':'sˈɪɡ', 'CAPS':'kˈaps', 'SCAN':'skˈan', 'ESP':'ˌiːˌɛspˈiː',
@@ -606,6 +606,7 @@ SENSE = [
  (r'\b(Mr|Mrs|Dr)\. (?=[A-Z])', r'\1 '), (r'\bMs\. (?=[A-Z])', 'mizz '), (r'\bSt\. (?=[A-Z])', 'Saint '),   # no pause after the title
  (r'\bcontent (?=regions?\b)', 'kontent '), (r'\bsuspect (?=that\b)', 'suspekt '), (r'\bShea contrasts\b', 'Shea kontrasts'), (r'\b(share|some) progress to\b', r'\1 progres to'), (r'\b[Rr]ecord a\b', 'rekord a'), (r'\bestimate (that|foreseeable)\b', r'estimayt \1'),
  (r'\b(that|[Tt]hey|can|could|may|might|will|would|not) affect (?=[a-z])', r'\1 affekt '),   # the noun (mood and affect) is AF-ekt; only these are the verb
+ (r'\bof affects\b', 'of affektz'),   # "affects" is the verb unless marked here
  (r'\b[Uu]se (?=(?:what|them|it|the|six|first|behavioral|collateral|generic|humor|eye|hours|alcohol|whichever|corroborating|empathic|swing|therapy|her|force|drugs|direct|a|an|your|their|this|these|open|empathy)\b)', 'yooz '),
  (r'\bclose (?=(?:them|their|the|his|her|your|with)\b)', 'cloze '), (r'\bthe close\b', 'the cloze'), (r'\bto separate\b', 'to separayt'), (r'\bconduct (?=(?:video|the)\b)', 'kondukt '),
  (r'\bproject onto\b', 'projekt onto'), (r'\battribute (?=(?:the|their|nyuaj|it|its|this)\b)', 'attribbute '),
