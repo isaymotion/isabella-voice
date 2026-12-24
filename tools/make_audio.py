@@ -1,5 +1,5 @@
 """Record Isabella clips for an app and update its manifest.
-usage: python tools/make_audio.py <app> <extract.json> <model.onnx> <voices.bin> [--force] [--phonemes]
+usage: python tools/make_audio.py <app> <extract.json> <model.onnx> <voices.bin> [--force] [--phonemes] [--out=<other audio repo folder>]
 Model files: https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 (kokoro-v1.0.onnx, voices-v1.0.bin)
 Needs: pip install kokoro-onnx soundfile, and ffmpeg. Unchanged sections are skipped."""
 import sys, re, json, subprocess, pathlib, time
@@ -7,9 +7,10 @@ import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 from pronounce import WORDS, LETTERS, SAY_AS_WORD, PART
 VOICE, PACE, LANG = 'bf_isabella', 0.86, 'en-gb'
+OUT = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--out=')), None)   # another repo's folder, when an app's clips live there
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 app, src, model, voices = args; force = '--force' in sys.argv
-root = pathlib.Path(__file__).resolve().parent.parent / 'audio' / app
+root = (pathlib.Path(OUT) if OUT else pathlib.Path(__file__).resolve().parent.parent) / 'audio' / app
 k = Kokoro(model, voices)
 NUM = dict(zip('0123456789', 'zero one two three four five six seven eight nine'.split()))
 def esp(s): return k.tokenizer.phonemize(s, LANG)

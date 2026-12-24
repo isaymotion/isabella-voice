@@ -5,6 +5,7 @@
 
    App side:
      IsabellaVoice.init({ app:'stahl', get:function(key, dflt){}, set:function(key, value){}, tabbar:'.tabbar' })
+       optional audioBase:'https://isaymotion.github.io/<audio repo>/' when an app's clips live in another repo (default: this one)
      IsabellaVoice.play({ key:'ch09/guide', title:'Chapter 9 study guide', sections:[{ id, title, href, items:['text', ...] }] }, startIndex)
      IsabellaVoice.toggle(track)   play, or pause/resume when that track is already open
      IsabellaVoice.settings()      the voice and speed sheet */
@@ -60,13 +61,13 @@
 
   function loadManifest() {
     if (manifest) return Promise.resolve(manifest);
-    if (!manifestP) manifestP = fetch(BASE + 'audio/' + cfg.app + '/manifest.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    if (!manifestP) manifestP = fetch((cfg.audioBase || BASE) + 'audio/' + cfg.app + '/manifest.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (m) { manifest = m && m.tracks ? m : null; if (!manifest) manifestP = null; return manifest; }, function () { manifestP = null; return null; });
     return manifestP;
   }
   function clip(track, sec) {
     var t = manifest && manifest.tracks[track.key], c = t && t[sec.id], h = c && hash(sec.items);
-    return c && c[0] === h ? BASE + 'audio/' + cfg.app + '/' + track.key + '/' + sec.id + '-' + h + '.mp3' : null;
+    return c && c[0] === h ? (cfg.audioBase || BASE) + 'audio/' + cfg.app + '/' + track.key + '/' + sec.id + '-' + h + '.mp3' : null;
   }
   function recorded(track) { return !!track && track.sections.some(function (s) { return clip(track, s); }); }
 
