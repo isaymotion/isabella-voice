@@ -39,6 +39,7 @@ def phonemes(s):
         elif plainbuf: out.append(' ')
         plainbuf = ''
     for m in TOK.finditer(s):
+        if m.start() < pos: continue   # the s of a possessive ("DSM’s") was already said
         w = m.group(); plainbuf += s[pos:m.start()]; pos = m.end(); ip = None
         if w in PART: ip = PART[w]
         elif w == 'A ' : ip = 'ˌeɪ '

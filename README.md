@@ -18,6 +18,13 @@ python tools/make_audio.py stahl ch09.json kokoro-v1.0.onnx voices-v1.0.bin
 
 Model files: the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Voice `bf_isabella`, pace 0.86. Unchanged sections are skipped. After a pronunciation fix, delete the affected clip and run it again. Add `--phonemes` to check pronunciations without recording.
 
+DSM-5-TR uses its own extractor and its own audio repo (`isabella-voice-dsm`):
+
+```
+python tools/extract_dsm.py ../DSMVapp ch08.json ch08
+python tools/make_audio.py dsm ch08.json kokoro-v1.0.onnx voices-v1.0.bin --out=../isabella-voice-dsm
+```
+
 ## Add an app
 
 1. In the app: load `voice.js`, then a small `js/listen.js` that turns the app's content into `{key, title, sections:[{id, title, items}]}` (copy Stahl's as the pattern).
