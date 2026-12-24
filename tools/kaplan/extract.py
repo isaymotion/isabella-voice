@@ -1,9 +1,9 @@
 """Get the exact text the Kaplan app reads aloud, by asking the app itself (same output as extract.py).
-usage: python tools/extract_kaplan.py <path to KaplanStudy> <out.json> ch01 [ch21-3 ...] | all"""
+usage: python tools/kaplan/extract.py <path to KaplanStudy> <out.json> ch01 [ch21-3 ...] | all"""
 import sys, json, threading, functools, http.server, pathlib
 from playwright.sync_api import sync_playwright
 app, out, chs = sys.argv[1], sys.argv[2], sys.argv[3:]
-voice = (pathlib.Path(__file__).resolve().parent.parent / 'voice.js').read_text()
+voice = (pathlib.Path(__file__).resolve().parent.parent.parent / 'voice.js').read_text()
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=app))

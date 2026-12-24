@@ -16,7 +16,7 @@ python tools/extract.py ../stahl ch09.json ch09
 python tools/make_audio.py stahl ch09.json kokoro-v1.0.onnx voices-v1.0.bin
 ```
 
-Kaplan has its own text tool and its own audio repo: `python tools/extract_kaplan.py ../kaplanstudy ch10.json ch10`, then `make_audio.py kaplan ch10.json <model> <voices> --out=../isabella-voice-kaplan`.
+Kaplan: its tools are in `tools/kaplan/` (own word list). Clips are in `isabella-voice-kaplan` and, for later chapters, `isabella-voice-kaplan-2`. `python tools/kaplan/record_ci.py ch10 ../kaplanstudy ../isabella-voice-kaplan <model> <voices>` records what changed in a chapter and pushes it. Both audio repos also have a Record clips job (Actions tab) that does the same on GitHub.
 
 Model files: the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Voice `bf_isabella`, pace 0.86. Unchanged sections are skipped. After a pronunciation fix, delete the affected clip and run it again. Add `--phonemes` to check pronunciations without recording.
 
