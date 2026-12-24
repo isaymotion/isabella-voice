@@ -22,7 +22,11 @@ def initials(tok):
     if plural: out += 'ɪz' if out[-1] in 'sʃ' else 'z'
     return out
 TOK = re.compile(r"NaV1\.8|\bA (?=beta|delta)|\b(?=[A-Z0-9]*[A-Z])[A-Z0-9]{2,}s?\b|\b[A-Z]\b(?!')|[A-Za-z]+")
+def plural(ip): return 'ɪz' if ip[-1] in 'sʃzʒ' else 's' if ip[-1] in 'ptkfθ' else 'z'
+SYMBOLS = [(r'\b([Bb]ipolar|Schedule|[Tt]ype) I\b', r'\1 1'), (r'\bIII(,| and) IV\b', r'III\1 4'), (r'(?<=[A-Za-z])-(?=\d)', ' '), (r'\s\+\s?', ' plus '), (r'(\d)\+', r'\1 plus'), (r'<\s*', 'less than '), (r'>\s*', 'more than '), (r'\s*≈\s*', ' is about '), (r'~\s*', 'about '),
+           (r'\s*×\s*', ' times '), ('σ', 'sigma '), ('ρ', 'rho '), ('π', 'pi '), ('θ', 'theta '), ('ε', 'epsilon '), (r'[µμ]g\b', 'micrograms'), (r'\s*/\s*', ', '), ('…', ', ')]
 def phonemes(s):
+    for a, b in SYMBOLS: s = re.sub(a, b, s)
     out, plainbuf, pos = [], '', 0
     def flush():
         nonlocal plainbuf
@@ -38,10 +42,12 @@ def phonemes(s):
         if w in PART: ip = PART[w]
         elif w == 'A ' : ip = 'ˌeɪ '
         elif w.lower() in WORDS and not (w.isupper() and w.lower() not in ('gaba',)): ip = WORDS[w.lower()]
+        elif not w.isupper() and w.lower().endswith('s') and w.lower()[:-1] in WORDS: ip = WORDS[w.lower()[:-1]]; ip += plural(ip)
         elif re.fullmatch(r'[A-Z0-9]{2,}s?', w) and w not in SAY_AS_WORD: ip = initials(w)
         elif re.fullmatch(r'[A-Z]', w) and w not in ('A', 'I'): ip = re.sub(r'(?=[aeiəɛɑɒɔʊuɪʌ])', 'ˈ', LETTERS[w], count=1) if 'ˈ' not in LETTERS[w] else LETTERS[w]
         if ip is None: plainbuf += w
         else:
+            if s[pos:pos+2] in ("’s", "'s"): ip += plural(ip); pos += 2
             tail = plainbuf[-1:] ; flush(); out.append(('' if tail in ('(', '-') else ' ') + ip)
     plainbuf += s[pos:]; flush()
     t = re.sub(r'\s+', ' ', ''.join(out)).replace('( ', '(').strip()
