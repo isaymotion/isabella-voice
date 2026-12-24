@@ -11,9 +11,7 @@ def remote_manifest():
     git('fetch', '-q', '--depth=1', 'origin', 'main')
     r = git('show', 'origin/main:' + MF, check=False)
     return json.loads(r.stdout) if r.returncode == 0 else {'app': 'kaplan', 'voice': 'bf_isabella', 'pace': 0.86, 'available': '', 'tracks': {}}
-def label(tracks):
-    chs = sorted({tuple(int(n) for n in k.split('/')[0][2:].split('-')) for k in tracks})
-    return 'Ready for Chapter' + ('s ' if len(chs) > 1 else ' ') + ', '.join('.'.join(map(str, c)) for c in chs) + '; other chapters use the device voice.'
+from label import label
 tmp = pathlib.Path(tempfile.mkdtemp())
 subprocess.run([sys.executable, here / 'extract.py', app, tmp / 'text.json', ch], check=True)
 for t in json.loads((tmp / 'text.json').read_text()):
