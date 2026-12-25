@@ -41,7 +41,8 @@
     var out = [];
     items.forEach(function (it) {
       var cur = '';
-      (say(it).match(/[^.!?;]+[.!?;]+(?=\s|$)|[^.!?;]+$|[^\s]+/g) || []).forEach(function (p) {
+      /* A sentence ends at . ! ? ; (and any closing quote or bracket) followed by a space, so "0.5" and "tired.’" stay whole. Every character is kept. */
+      (say(it).match(/[^]*?[.!?;]+[’'”")\]]*(?=\s|$)|[^]+$/g) || []).forEach(function (p) {
         if (cur && (cur + p).length > 200) { out.push(cur.trim()); cur = ''; }
         cur += p;
       });
