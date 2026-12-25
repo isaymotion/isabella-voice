@@ -22,6 +22,8 @@ Model files: the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-on
 
 Shea: its tools are in `tools/shea/` (own word list; `SENSE` in `pronounce.py` handles words with two pronunciations). Clips are in `isabella-voice-shea`, which has the same Record clips job. After a recording, run `python tools/shea/publish.py ../sheatrainer ../isabella-voice-shea`.
 
+Personality: its tools are in `tools/personality/` (own word list in `pronounce.py`; `words_base.py` is a fixed copy of Stahl's). Clips are in `personality-voice`, which has the same Record clips job. After a recording, run `python tools/personality/publish.py ../Personality ../personality-voice`.
+
 DSM-5-TR uses its own extractor, a fixed copy of the recording tools (`tools/dsm`, so other apps' word lists cannot change it) and its own audio repo (`isabella-voice-dsm`):
 
 ```
