@@ -12,7 +12,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_context(service_workers='block').new_page()
     pg.route('**/isabella-voice/voice.js', lambda r: r.fulfill(body=voice, content_type='text/javascript'))
     pg.route('**/fonts.g*/**', lambda r: r.abort())
-    pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html#/about'); pg.wait_for_function('window.SP&&SP._app&&SP._app.voiceTrack&&SP._app.chapter("%s")' % chs[0])
+    pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html#/about'); pg.wait_for_function('!!(window.SP&&SP._app&&SP._app.ready&&SP._app.voiceTrack)')   # ready: chapters are in; voiceTrack: the player is in
     data = pg.evaluate('''chs=>chs.flatMap(c=>["guide","high-yield"].map(k=>{const t=SP._app.voiceTrack(SP._app.chapter(c),k);
       t.sections.forEach(s=>{s.hash=IsabellaVoice.hash(s.items);s.speech=[s.title].concat(s.items).map(IsabellaVoice.say)});return t}))''', chs)
     b.close()

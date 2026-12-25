@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.route('**/isabella-voice/voice.js', lambda r: r.fulfill(body=voice, content_type='text/javascript'))
     pg.route('**/fonts.g*/**', lambda r: r.abort())
     pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html#/about')
-    pg.wait_for_function('window.KS&&KS._app&&KS._app.voiceTrack&&KS.manifest.every(m=>KS.chapters[m.id]&&KS.chapters[m.id].highYield)&&document.querySelector("main h1")')
+    pg.wait_for_function('!!(window.KS&&KS._app&&KS._app.ready&&KS._app.voiceTrack)')   # ready: chapters are in; voiceTrack: the player is in
     if chs == ['all']: chs = pg.evaluate('KS.manifest.map(m=>m.id)')
     data = pg.evaluate('''chs=>chs.flatMap(c=>["guide","high-yield"].map(k=>{const t=KS._app.voiceTrack(KS._app.chapter(c),k);
       t.sections.forEach(s=>{s.hash=IsabellaVoice.hash(s.items);s.speech=[s.title].concat(s.items).map(IsabellaVoice.say)});return t}))''', chs)
